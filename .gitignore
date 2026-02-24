@@ -1,0 +1,73 @@
+# ─── Python / Backend ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables (contain secrets — never commit)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+uvicorn.log
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# mypy / pyright
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ─── Next.js / Frontend ─────────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+.vercel/
+
+# Environment variables
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# ─── OS & Editor junk ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.idea/
+.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# ─── Docker volumes / local data ────────────────────────────────────────────
+postgres_data/
+*.sqlite3
+
+# ─── Misc ───────────────────────────────────────────────────────────────────
+*.pem
+*.key
+*.p12

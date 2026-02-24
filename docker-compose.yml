@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pie_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=redis://redis:6379
+      - SECRET_KEY=${SECRET_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - DEBUG=false
+      - CORS_ORIGINS=["http://localhost:3000"]
+    depends_on:
+      - redis
+    volumes:
+      - ./backend:/app
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: pie_redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # Optional: local Postgres (comment out if using Supabase)
+  # postgres:
+  #   image: pgvector/pgvector:pg16
+  #   container_name: pie_postgres
+  #   environment:
+  #     POSTGRES_DB: product_intelligence
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+# volumes:
+#   pgdata:
